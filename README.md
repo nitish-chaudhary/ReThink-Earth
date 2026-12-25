@@ -40,6 +40,6 @@ Then visit `http://127.0.0.1:8080`.
 4. **2:00–2:30 — Sustainability Assistant:** Click **"My top priority"** and **"Resist flash sales"** to show responses referencing the user's *actual* assessment and paused items — mention the optional **Configure LLM API** modal with instant offline rule-engine fallback.
 5. **2:30–3:00 — Impact Dashboard:** Show KPIs, Radar + Donut charts, check off a **Weekly Challenge** (progress ring updates), add one custom challenge, and point out how **Estimated Indicators** stay visibly separated from **Verified References**.
 
-**Team Leader** : ** Nititsh Kumar
+**Team Leader** : **Nititsh Kumar**
 **Author** : **Omprakash Kumar**
 **Author**  : **Krishna Sahani**
