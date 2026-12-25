@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReThink Earth — Pause. Assess. Sustain.</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="navbar" id="navbar">
+      <button class="brand-btn" data-nav="home" type="button" aria-label="Go to Home">
+        <span class="brand-mark">
+          <img src="assets/logo.png" alt="ReThink Earth logo" class="brand-logo-img" width="40" height="40" />
+        </span>
+        <span class="brand-text">
+          <strong>ReThink Earth</strong>
+          <small>Pause. Assess. Sustain.</small>
+        </span>
+      </button>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="home" type="button">Home</button>
+        <button class="nav-link" data-nav="assessment" type="button">Lifestyle Assessment</button>
+        <button class="nav-link" data-nav="desire" type="button">Question Your Desire</button>
+        <button class="nav-link" data-nav="assistant" type="button">Assistant</button>
+        <button class="nav-link" data-nav="dashboard" type="button">
+          Dashboard <span class="nav-pill-count" id="navDecisionCount">0</span>
+        </button>
+      </nav>
+
+      <div class="local-badge" title="All progress is stored privately in your browser's localStorage">
+        <span class="dot-live"></span>
+        <span>Local Save</span>
+      </div>
+    </header>
+
+    <!-- =================== VIEW: HOME / LANDING =================== -->
+    <main class="view active" id="view-home">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow eyebrow-light">Interactive Environmental Reflection Platform</p>
+          <h1>Think before you <em>consume</em> — question the urge behind the purchase.</h1>
+          <p class="hero-lead">
+            Most climate apps count yesterday's guilt. <strong>ReThink Earth</strong> helps you
+            pause before buying, understand how everyday habits connect to resource pressure,
+            and build grounded, sustainable routines — without shame or invented statistics.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-cream" data-nav="desire" type="button">Question a Desire &rarr;</button>
+            <button class="btn btn-outline-light" data-nav="assessment" type="button">Take Lifestyle Assessment</button>
+          </div>
+          <div class="hero-quick-metrics">
+            <div class="hq-item">
+              <strong id="heroDecisionsCount">4</strong>
+              <span>Desire pauses logged</span>
+            </div>
+            <div class="hq-item">
+              <strong id="heroScoreVal">—</strong>
+              <span>Latest habit index (est.)</span>
+            </div>
+            <div class="hq-item">
+              <strong id="heroChallengesVal">0/6</strong>
+              <span>Weekly challenges done</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="botanical-card">
+            <img src="assets/logo.png" alt="ReThink Earth emblem" class="hero-logo-img" />
+            <div class="botanical-caption">
+              <span class="badge badge-fact-light">VERIFIED REFERENCE · UNEP GRO 2024</span>
+              <p><strong>&gt;55% of global GHG emissions</strong> stem from extracting and processing material resources (&gt;60% with land-use change).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">Four Working Tools</p>
+          <h2>From quiet reflection to measurable habits</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-nav="assessment" role="button" tabindex="0">
+            <div class="fc-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+            </div>
+            <h3>Lifestyle Assessment</h3>
+            <p>Interactive 6-domain check covering shopping, food, transport, electricity, water, and waste with an instant radar profile.</p>
+            <span class="fc-link">Start check-in &rarr;</span>
+          </article>
+
+          <article class="feature-card" data-nav="desire" role="button" tabindex="0">
+            <div class="fc-icon earth">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 9a3 3 0 1 1 5.1 2.1c-.8.7-2.1 1.4-2.1 2.9" />
+                <circle cx="12" cy="18" r="0.8" fill="currentColor" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </div>
+            <h3>Question Your Desire</h3>
+            <p>Enter any planned purchase. Reflect on necessity, existing alternatives, motivation, and repair or reuse before spending.</p>
+            <span class="fc-link">Pause a purchase &rarr;</span>
+          </article>
+
+          <article class="feature-card" data-nav="assistant" role="button" tabindex="0">
+            <div class="fc-icon moss">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+              </svg>
+            </div>
+            <h3>Sustainability Assistant</h3>
+            <p>Get tailored, honest recommendations powered by your own assessment &amp; pause logs — via optional LLM API or offline rule engine.</p>
+            <span class="fc-link">Open assistant &rarr;</span>
+          </article>
+
+          <article class="feature-card" data-nav="dashboard" role="button" tabindex="0">
+            <div class="fc-icon sand">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="11" width="4" height="10" rx="1" />
+                <rect x="10" y="6" width="4" height="15" rx="1" />
+                <rect x="17" y="3" width="4" height="18" rx="1" />
+              </svg>
+            </div>
+            <h3>Impact Dashboard</h3>
+            <p>Track completed assessments, desire outcomes, charts, and weekly challenges — clearly separating estimates from verified facts.</p>
+            <span class="fc-link">View progress &rarr;</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">Verified Context · Zero Exaggeration</p>
+          <h2>Why questioning demand matters — alongside systemic change</h2>
+        </div>
+        <div class="facts-strip" id="homeFactsStrip"></div>
+        <div class="honesty-banner">
+          <strong>Our commitment to honesty:</strong> Individual lifestyle habits alone cannot solve climate change.
+          Corporate production, urban infrastructure, clean energy grids, and public policy shape the majority of emissions —
+          and global consumption footprints are sharply unequal (top 10% of earners drive ~45–49% of consumption-based GHG emissions;
+          UNEP Emissions Gap Reports / World Inequality Lab). ReThink Earth focuses on questioning unnecessary demand without guilt-tripping.
+        </div>
+      </section>
+    </main>
+
+    <!-- =================== VIEW: LIFESTYLE ASSESSMENT =================== -->
+    <main class="view" id="view-assessment">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Six Everyday Domains · Estimated Self-Check</p>
+          <h1>Lifestyle Assessment</h1>
+          <p class="page-sub">
+            Score your current everyday habits honestly across shopping, food, transportation, electricity,
+            water, and waste. There is no "perfect" score — this simply highlights your highest-leverage opportunities.
+          </p>
+        </div>
+        <span class="badge badge-est">ESTIMATED INDICATOR · SELF-REPORTED</span>
+      </div>
+
+      <div class="two-col assessment-layout">
+        <section class="card">
+          <div class="card-head">
+            <h2 id="assessDomainTitle">Domain Questions</h2>
+            <span class="mono-pill" id="assessProgressText">Step 1 of 6</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="assessProgressBar" style="width: 16.6%"></div>
+          </div>
+
+          <div class="domain-tabs" id="domainTabs" role="tablist"></div>
+          <div id="assessmentQuestions" class="assess-q-wrap"></div>
+
+          <div class="actions-row">
+            <button type="button" class="btn btn-ghost" id="assessPrevBtn">&larr; Previous</button>
+            <button type="button" class="btn btn-primary" id="assessNextBtn">Next Domain &rarr;</button>
+          </div>
+        </section>
+
+        <aside class="card sticky-card" id="assessmentLivePanel">
+          <div class="card-head">
+            <h3>Live Habit Preview</h3>
+            <span class="mono-note">0–100 index</span>
+          </div>
+          <div id="assessRadarPreview" class="svg-chart-wrap"></div>
+          <div id="assessSummaryResult" class="assess-summary"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =================== VIEW: QUESTION YOUR DESIRE =================== -->
+    <main class="view" id="view-desire">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Pause Before Checkout · Behavioural Reflection</p>
+          <h1>Question Your Desire</h1>
+          <p class="page-sub">
+            Enter a product you are tempted to buy right now. Answer four calm questions about necessity,
+            existing alternatives, motivation, and repair or reuse before deciding.
+          </p>
+        </div>
+        <span class="badge badge-fact">NO GUILT · NO FAKE CO₂ MATH</span>
+      </div>
+
+      <div class="two-col">
+        <section class="card">
+          <div class="card-head">
+            <h2>Reflect on a Planned Purchase</h2>
+            <span class="mono-note">Takes ~60 seconds</span>
+          </div>
+
+          <div class="preset-bar">
+            <span>Try an example:</span>
+            <button type="button" class="chip" data-example="Upgrading working smartphone (flash sale)|electronics|280">Phone upgrade</button>
+            <button type="button" class="chip" data-example="Linen overshirt (online haul)|shopping|55">Fashion item</button>
+            <button type="button" class="chip" data-example="Desk lamp (switch feels loose)|homeware|35">Desk lamp</button>
+            <button type="button" class="chip" data-example="Late-night takeout bundle|food|28">Extra takeout</button>
+          </div>
+
+          <form id="desireForm" class="stack-form">
+            <label>
+              What product are you thinking about buying?
+              <input type="text" id="desireProduct" required maxlength="100" placeholder="e.g., Wireless earbuds, denim jacket, coffee maker..." value="Upgrading working smartphone (flash sale)" />
+            </label>
+
+            <div class="field-row">
+              <label>
+                Category
+                <select id="desireCategory">
+                  <option value="electronics">Electronics &amp; Gadgets</option>
+                  <option value="shopping">Clothing &amp; Apparel</option>
+                  <option value="homeware">Homeware &amp; Appliances</option>
+                  <option value="food">Food &amp; Packaging</option>
+                  <option value="beauty">Personal Care &amp; Other</option>
+                </select>
+              </label>
+              <label>
+                Estimated price (optional, USD)
+                <input type="number" id="desirePrice" min="0" step="1" value="280" placeholder="e.g., 60" />
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="q-block">
+              <p class="q-title">1. Necessity — What genuine problem does this solve today?</p>
+              <div class="radio-grid">
+                <label class="radio-card"><input type="radio" name="d_necessity" value="essential" /> <span>Essential daily need (cannot function cleanly without it)</span></label>
+                <label class="radio-card"><input type="radio" name="d_necessity" value="helpful" checked /> <span>Helpful convenience, though I can manage without it</span></label>
+                <label class="radio-card"><input type="radio" name="d_necessity" value="want" /> <span>Mostly a refresh, upgrade, or nice-to-have want</span></label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <p class="q-title">2. Existing Alternatives — Do you already own or have access to a substitute?</p>
+              <div class="radio-grid">
+                <label class="radio-card"><input type="radio" name="d_alternative" value="own_working" checked /> <span>Yes, I already own something that still works</span></label>
+                <label class="radio-card"><input type="radio" name="d_alternative" value="borrow_used" /> <span>Could borrow, rent, swap, or buy second-hand</span></label>
+                <label class="radio-card"><input type="radio" name="d_alternative" value="none" /> <span>No viable alternative available</span></label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <p class="q-title">3. Motivation — What mostly sparked this urge?</p>
+              <div class="radio-grid">
+                <label class="radio-card"><input type="radio" name="d_motivation" value="discount" checked /> <span>Limited-time sale, coupon, or marketing urgency</span></label>
+                <label class="radio-card"><input type="radio" name="d_motivation" value="social" /> <span>Social media, trends, or peer comparison</span></label>
+                <label class="radio-card"><input type="radio" name="d_motivation" value="mood" /> <span>Boredom, stress, or wanting a quick mood lift</span></label>
+                <label class="radio-card"><input type="radio" name="d_motivation" value="practical" /> <span>Practical bottleneck or item broke</span></label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <p class="q-title">4. Reuse or Repair — Could extending an item's life work instead?</p>
+              <div class="radio-grid">
+                <label class="radio-card"><input type="radio" name="d_repair" value="easy_repair" checked /> <span>Yes — cleaning, servicing, or minor repair could solve it</span></label>
+                <label class="radio-card"><input type="radio" name="d_repair" value="repurpose" /> <span>I can repurpose or keep using what I already have longer</span></label>
+                <label class="radio-card"><input type="radio" name="d_repair" value="cannot_repair" /> <span>Not applicable or genuinely unrepairable</span></label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Generate Honest Reflection &rarr;</button>
+          </form>
+        </section>
+
+        <section class="card sticky-card" id="desireResultPanel">
+          <div id="desirePlaceholder" class="empty-state">
+            <div class="leaf-orb"></div>
+            <h3>Pause creates clarity</h3>
+            <p>
+              Fill in the 4 reflection steps on the left to receive:
+            </p>
+            <ul class="clean-list">
+              <li>A calm <strong>Estimated Need vs. Desire Index</strong></li>
+              <li>Qualitative environmental pressure overview (no invented kg numbers)</li>
+              <li>Relevant <strong>Verified Reference</strong> from UN / OECD / UNITAR reports</li>
+              <li>A personal <em>If–Then</em> cue plan &amp; one-click decision logging</li>
+            </ul>
+          </div>
+          <div id="desireOutput" class="hidden"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =================== VIEW: SUSTAINABILITY ASSISTANT =================== -->
+    <main class="view" id="view-assistant">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Context-Aware Guidance · Hybrid Architecture</p>
+          <h1>Sustainability Assistant</h1>
+          <p class="page-sub">
+            Reads your latest assessment and paused purchases from local storage to suggest practical next steps.
+            Works <strong>100% offline</strong> with our rule-based engine — or connect your own LLM API key optionally.
+          </p>
+        </div>
+        <div class="assistant-head-actions">
+          <span class="badge badge-fact" id="assistantModeBadge">RULE-BASED ENGINE</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="openAiSettingsBtn">Configure LLM API</button>
+        </div>
+      </div>
+
+      <div class="two-col assistant-layout">
+        <section class="card chat-card">
+          <div class="chat-prompts">
+            <button type="button" class="chip" data-prompt="What should I focus on first based on my lifestyle assessment?">My top priority</button>
+            <button type="button" class="chip" data-prompt="How do I resist flash-sale and impulse shopping urges?">Resist flash sales</button>
+            <button type="button" class="chip" data-prompt="Give me practical electricity and cooling habits to save energy.">Electricity habits</button>
+            <button type="button" class="chip" data-prompt="How can I cut household food waste without spending extra money?">Cut food waste</button>
+            <button type="button" class="chip" data-prompt="Review my paused purchase decisions and summarize my pattern.">Review my pauses</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask about habits, impulse urges, repairs, or your assessment..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+          <p class="tiny-note" style="margin:6px 0 0">
+            Guardrail: Our assistant refuses to fabricate exact product carbon numbers. General facts cite published UNEP, IPCC, OECD, or UNITAR reports.
+          </p>
+        </section>
+
+        <aside class="card sticky-card">
+          <h3>Your Active Context</h3>
+          <p class="tiny-note">Automatically included so recommendations fit your actual habits:</p>
+          <div id="assistantContextCard" class="context-summary"></div>
+          <div class="divider"></div>
+          <h4>Quick Fact Anchors</h4>
+          <div class="mini-facts" id="assistantMiniFacts"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =================== VIEW: IMPACT DASHBOARD =================== -->
+    <main class="view" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Progress, Decisions &amp; Weekly Challenges</p>
+          <h1>Impact Dashboard</h1>
+          <p class="page-sub">
+            Review completed assessments, desire outcomes, and weekly challenges stored locally in your browser.
+            Every number clearly labels whether it is an <strong>Estimated Indicator</strong> or a <strong>Verified Reference</strong>.
+          </p>
+        </div>
+        <div class="dash-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="loadSampleBtn">Restore Sample Data</button>
+          <button type="button" class="btn btn-ghost btn-sm danger-outline" id="clearAllBtn">Clear Local Data</button>
+        </div>
+      </div>
+
+      <div id="sampleDataBanner" class="sample-banner hidden">
+        <span>Showing <strong>realistic sample data</strong> so you can explore the charts immediately. Take an assessment or log a purchase decision to make it yours.</span>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="kpi-grid" id="dashboardKpis"></div>
+
+      <!-- Charts row -->
+      <div class="two-col dash-charts">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Lifestyle Domain Profile</h2>
+              <span class="badge badge-est">ESTIMATED INDICATOR · 0–100</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="assessment">Retake</button>
+          </div>
+          <div id="dashRadarChart" class="svg-chart-wrap"></div>
+          <p class="tiny-note">Self-reported habit awareness scores across 6 domains — not direct emissions measurements.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Purchase Decision Outcomes</h2>
+              <span class="badge badge-est">USER-LOGGED COUNTS</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="desire">+ Pause Item</button>
+          </div>
+          <div id="dashDonutChart" class="donut-wrap"></div>
+          <p class="tiny-note">Tracks how often pausing shifted decisions away from impulsive purchases — without shaming essential buys.</p>
+        </section>
+      </div>
+
+      <!-- Weekly Challenges -->
+      <section class="card challenges-card">
+        <div class="card-head">
+          <div>
+            <h2>Weekly Sustainability Challenges</h2>
+            <span class="tiny-note">Practical, low-cost habits across all 6 domains</span>
+          </div>
+          <div class="challenge-ring-wrap" id="challengeRing"></div>
+        </div>
+        <div id="challengesList" class="challenges-grid"></div>
+
+        <form id="customChallengeForm" class="inline-add-form">
+          <input type="text" id="customChallengeInput" placeholder="Add your own weekly habit challenge (e.g., Unplug idle chargers before sleep)..." maxlength="110" />
+          <select id="customChallengeDomain" aria-label="Challenge domain">
+            <option value="shopping">Shopping</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="electricity">Electricity</option>
+            <option value="water">Water</option>
+            <option value="waste">Waste</option>
+          </select>
+          <button type="submit" class="btn btn-secondary btn-sm">Add Challenge</button>
+        </form>
+      </section>
+
+      <!-- History tables -->
+      <div class="two-col dash-history">
+        <section class="card">
+          <div class="card-head">
+            <h2>Recent Desire Decisions</h2>
+            <span class="mono-note" id="decisionLogMeta"></span>
+          </div>
+          <div id="decisionHistoryList" class="history-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Assessment History</h2>
+            <span class="mono-note" id="assessLogMeta"></span>
+          </div>
+          <div id="assessHistoryList" class="history-list"></div>
+
+          <div class="verified-compare-box">
+            <span class="badge badge-fact">VERIFIED REFERENCE · IPCC AR6 WGIII (2022)</span>
+            <p>
+              Demand-side strategies across buildings, transport, and food (<strong>Avoid–Shift–Improve</strong>)
+              can reduce global GHG emissions by <strong>40%–70% by 2050</strong> compared to baseline scenarios
+              (high confidence). This is a global systemic potential — not a personal guarantee.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div><strong>ReThink Earth</strong> — Pause. Assess. Sustain. Built for conscious reflection, zero guilt.</div>
+      <div>Verified sources: UNEP GRO (2024) · UNEP Food Waste Index (2024) · UNITAR/ITU E-waste (2024) · OECD Plastics (2022) · IPCC AR6 WGIII (2022).</div>
+    </footer>
+  </div>
+
+  <!-- Optional LLM Settings Modal -->
+  <div class="modal-backdrop hidden" id="aiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h3 id="aiModalTitle" style="margin:0">Optional LLM API Settings</h3>
+        <button type="button" class="icon-close" id="closeAiModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="tiny-note">
+        Leave blank to use our built-in <strong>rule-based Sustainability Assistant</strong> (recommended for offline demos).
+        If you provide your own key, it is saved only in this browser's <code>localStorage</code> and sent directly to the chosen API.
+      </p>
+      <form id="aiSettingsForm" class="stack-form">
+        <label>
+          Provider
+          <select id="aiProvider">
+            <option value="rule">Offline Rule-Based Engine (Default)</option>
+            <option value="openai">OpenAI Chat Completions API</option>
+            <option value="gemini">Google Gemini GenerateContent API</option>
+          </select>
+        </label>
+        <label>
+          API Key (optional)
+          <input type="password" id="aiApiKey" placeholder="Paste key only if using live LLM mode..." autocomplete="off" />
+        </label>
+        <label>
+          Model name (optional)
+          <input type="text" id="aiModel" placeholder="e.g., gpt-4o-mini or gemini-2.0-flash" />
+        </label>
+        <p class="tiny-note" style="margin:0">
+          Note: Direct browser API calls depend on provider CORS settings. If a call fails, the assistant automatically falls back to the rule-based engine.
+        </p>
+        <div class="actions-row">
+          <button type="button" class="btn btn-ghost" id="disableAiBtn">Use Offline Rules</button>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="assistant.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
