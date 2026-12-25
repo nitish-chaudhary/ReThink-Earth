@@ -39,3 +39,5 @@ Then visit `http://127.0.0.1:8080`.
 3. **1:20–2:00 — Lifestyle Assessment:** Step briefly through 2–3 domains, change answers, show the **SVG Radar Chart morphing live**, and save to Dashboard.
 4. **2:00–2:30 — Sustainability Assistant:** Click **"My top priority"** and **"Resist flash sales"** to show responses referencing the user's *actual* assessment and paused items — mention the optional **Configure LLM API** modal with instant offline rule-engine fallback.
 5. **2:30–3:00 — Impact Dashboard:** Show KPIs, Radar + Donut charts, check off a **Weekly Challenge** (progress ring updates), add one custom challenge, and point out how **Estimated Indicators** stay visibly separated from **Verified References**.
+
+**Author** : **Omprakash Kumar**
